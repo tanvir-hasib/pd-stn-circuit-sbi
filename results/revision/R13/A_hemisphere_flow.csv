@@ -1,0 +1,7 @@
+stage,n,patients
+hemisphere-sessions with a clean 120-s segment,76,20
+hemispheres with a clean segment,39,20
+hemispheres with both sessions (descriptive OFF/ON analyses),37,19
+sessions fitted by the single-session posterior (in distribution),72,20
+pairs with a joint posterior (all paired hemispheres),37,19
+"pairs within the joint simulations' reach (joint inference, PPC, calibration)",36,19

@@ -1,0 +1,17 @@
+true,nuisance only,noise ↓,slow input ↓,w_GS ↓,condition
+nuisance only,0.9933333333333333,0.006666666666666667,0.0,0.0,assumed (no misspecification)
+noise ↓,0.0,0.9966666666666667,0.0,0.0033333333333333335,assumed (no misspecification)
+slow input ↓,0.0,0.0,0.89,0.11,assumed (no misspecification)
+w_GS ↓,0.0,0.006666666666666667,0.0,0.9933333333333333,assumed (no misspecification)
+nuisance only,1.0,0.0,0.0,0.0,w_GG ×0.5
+noise ↓,0.0,1.0,0.0,0.0,w_GG ×0.5
+slow input ↓,0.0,0.0,0.89,0.11,w_GG ×0.5
+w_GS ↓,0.01,0.0,0.17,0.82,w_GG ×0.5
+nuisance only,1.0,0.0,0.0,0.0,"τ_S, τ_G ×0.8"
+noise ↓,0.013333333333333334,0.9866666666666667,0.0,0.0,"τ_S, τ_G ×0.8"
+slow input ↓,0.0,0.0,1.0,0.0,"τ_S, τ_G ×0.8"
+w_GS ↓,0.0,0.0,0.09,0.91,"τ_S, τ_G ×0.8"
+nuisance only,0.9966666666666667,0.0033333333333333335,0.0,0.0,BG delays ×1.25
+noise ↓,0.0,1.0,0.0,0.0,BG delays ×1.25
+slow input ↓,0.0,0.0,0.9566666666666667,0.043333333333333335,BG delays ×1.25
+w_GS ↓,0.0,0.0,0.04666666666666667,0.9533333333333334,BG delays ×1.25
