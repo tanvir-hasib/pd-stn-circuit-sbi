@@ -26,6 +26,10 @@ run the notebooks in this order (each later notebook reuses files written by the
 | 3 | `revision_analyses_R12b.ipynb` | R12b | + 25–35 min | 2 (`R12_pairs_*.npz`) |
 | 4 | `revision_analyses_R13.ipynb` | R13 A–D | + 4–5 h | 2, 3 |
 | 5 | `revision_analyses_R14.ipynb` | R14 | + 2.5–3 h | 4 (`R13/C_cohorts_all.csv`) |
+| 6 | `revision_analyses_R15.ipynb` | R15 A–C (C optional, pre-specified) | + 2.5–3.5 h | 5 (`R14/`); part B re-reads the ds004998 raw files |
+| 7 | `revision_analyses_R15c.ipynb` | R15c (reverse test, drift, contrast, empirical-null correction) | + 30 min | 6 (`R15/B_segment_stats.csv`), `R13/` |
+| 8 | `revision_analyses_R16.ipynb` | R16 (calibration with empirical nuisance) | + 3.5 h | 6 |
+| 9 | `revision_analyses_R16b.ipynb` | R16b (order-dependent, bias-free calibration; primary estimate) | + 1.5 h | 8 (`R16/sim_*.npz`) |
 
 "+": in addition to loading the pipeline with caches (≈ 1.5–2 h). Notebooks 2–5 execute `revision_analyses.py` with
 all of its analyses switched off to load the pipeline and the helper functions. Every simulation step saves its
@@ -34,7 +38,7 @@ results and resumes from them. Tables go to `OUT_DIR/revision/` (R13/, R14/ subf
 `python ../tools/collect_results.py --out-dir $PD_PAC_OUT --dest ../results --revision`.
 The `.py` files are the same notebooks in percent format (`# %%` cells).
 
-`executed/` holds the reported runs with outputs. They were run on Windows with local paths, which were replaced by
+`executed/` holds the reported runs with outputs (`revision_analyses_R15_rerun_executed.ipynb` is the re-run of R15 after the part-B summary fix). They were run on Windows with local paths, which were replaced by
 `<local path>`; Oxford-derived outputs (R7, and the pipeline printout of the Oxford section) were removed with
 `tools/strip_restricted_outputs.py`.
 
@@ -59,5 +63,9 @@ The `.py` files are the same notebooks in percent format (`# %%` cells).
 | R13 C | calibration of the hierarchical estimator on 184 cohorts; bias-corrected ×0.76 [0.71, 0.82] | §3.4, Fig. S6 |
 | R13 D | stability of the signature comparison with 12 pairs per hemisphere | §3.5, Table 9 |
 | R14 | calibration under alternative true effects (noise only, w_GS + noise, misspecified constants) | §3.4, Table 7, Fig. S7 |
+| R15 | noise-only cohorts under misspecified constants; within-session pseudo-pairs; session order; pre-specified Oxford calibration (`R15/S1_prespecification.md`, not run) | §3.4, §3.6, Fig. S8 |
+| R15c | reverse test (order-dependent / order-independent components), within-session drift of each statistic, hemisphere contrast, empirical-null correction, Monte Carlo spread | §3.6, Table 9, Fig. S9 |
+| R16 | calibration with empirical nuisance (real within-session changes added to simulated pairs): does not reproduce the real-data bias | §3.6, Table 9 |
+| R16b | bias-free calibration of the order-dependent estimator (primary ×0.81 [0.74, 0.89]); noise/slow-input alternatives; bias-free signature typicality | §3.6, Table 9, Fig. S10 |
 
 Table and figure numbers refer to the submitted manuscript.

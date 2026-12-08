@@ -40,3 +40,7 @@ Populate with `python tools/collect_results.py --out-dir pd_pac_v4_outputs --des
 | `R13/C_*.csv`, `figures/R13_hierarchical_calibration.png` | calibration of the hierarchical estimator, 184 cohorts (R13 C) |
 | `R13/D_signature_stability.csv` | signature stability, 12 pairs (R13 D) |
 | `R14/*.csv`, `figures/R14_calibration_alternatives.png` | calibration under alternative true effects (R14) |
+| `R15/*.csv`, `figures/R15_noise_misspec_pseudopairs.png` | noise-only cohorts under misspecified constants; within-session pseudo-pairs; session order (R15; `R15/oxford_*` is excluded) |
+| `R15c/*.csv`, `figures/R15c_reverse_and_drift.png` | reverse test, within-session drift, empirical-null correction (R15c) |
+| `R16/cohorts_all.csv`, `R16/calibration.csv`, `R16/alternatives.csv`, `R16/typicality.csv`, `figures/R16_empirical_nuisance_calibration.png` | calibration with empirical nuisance (R16; `R16/sim_*.npz` are caches and are not copied) |
+| `R16b/*.csv`, `figures/R16b_order_dependent_calibration.png` | bias-free (order-dependent) calibration; primary estimate (R16b) |
