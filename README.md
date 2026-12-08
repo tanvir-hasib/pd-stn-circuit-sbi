@@ -25,19 +25,20 @@ the implemented mechanisms within this model class.
 |---|---|---|
 | Levodopa reduces STN β, with patients as the unit | patient-level p < 0.001; mixed-model change −0.075 (95 % CI −0.120 to −0.030) | §8; R1 |
 | Validation across the prior overstates identifiability | w_GS decrease AUC 0.91 across the prior, but 0.56–0.71 against noise or slow-input decreases in the patients' parameter region; the network is biased towards reporting w_GS decreases there | §10.6; R5, R5b |
-| The cohort shift exceeds session nuisance | sparse-prior cohort mean ×0.864 vs ×0.960 [0.936, 0.982] for nuisance-only cohorts (p < 0.001); 0 of 72 no-change cohorts reached the hierarchical estimate | R5b, R13 B–C |
-| Reduced slow burst input is disfavoured | calibrated p = 0.002; best-fitting scenario in ≤ 5 % of patient bootstraps under every set of fixed constants | R5b, R12b, R13 D |
-| Noise reduction alone does not reproduce the size of the shift (assumed constants) | 0 of 40 noise-only cohorts reached the data's estimate (hierarchical ×0.85–0.88 vs ×0.75); not tested under misspecified constants | R14 |
-| Size of the population change of effective GPe→STN coupling | **×0.76, 90 % CI 0.71–0.82** (bias-corrected on 184 simulated cohorts; frequentist Neyman interval, not a posterior interval); alternative calibrations (concurrent noise reduction, w_GG ×0.5, BG delays ×1.25) give point estimates ×0.76–0.82. Uncorrected: hierarchical ×0.75 (0.68–0.83), sparse-prior cohort mean ×0.86 (0.80–0.93) | R13 C, R14 |
-| Posterior signatures favour scenarios with a w_GS decrease, but do not exclude noise | scenarios containing a w_GS decrease are the most probable in 61–75 % of bootstraps under the assumed constants (noise alone 23–24 %) and 49–69 % under misspecified constants (noise alone 15–40 %) | R12b, R13 D |
-| The model is structurally incomplete | no implemented scenario reproduces the complete posterior signature (typicality ≤ 0.02; ≤ 0.11 under misspecification) | R12b, R13 D |
+| On real recordings the network is biased towards reporting w_GS decreases | pairs of rest windows within a session (no medication) give ×0.85 forward and ×0.89 reversed: order-independent bias ×0.87, no drift (order-dependent ×0.98); simulations do not reproduce it, even with the real within-session changes added (×0.94) | R15 B, R15c, R16 |
+| **Primary: bias-free population change of effective GPe→STN coupling** | **×0.81, 90 % CI 0.74–0.89**: order-dependent component ½(OFF→ON − ON→OFF), calibrated on 48 simulated cohorts with empirical session nuisance (frequentist Neyman interval). The forward estimate (×0.75; corrected ×0.76 [0.71, 0.82]) contains the real-data bias. All estimates: manuscript Table 9 | R16b |
+| The change exceeds nuisance | bias-free ×0.86 vs nuisance-only cohorts ×1.01 (0 of 24, z = −4.0) | R16b |
+| Noise or slow input alone: disfavoured, not excluded | bias-free, they reach the data's size in 2/16 (strong noise) and 4/16 (slow input) cohorts; the bias-free signature (w_GS, noise, slow input) is typical of w_GS ×0.8–0.9 (0.56–0.74) and less of the alternatives (0.13–0.14); relative likelihood 0.85 w_GS vs 0.09 noise, 0.06 slow input | R16b |
+| Session order | OFF recorded first in 20/20 patients, ON a median 1.4 h later (0.3–1.9 h); drift over this interval cannot be separated from medication | R15 B2 |
+| The model is structurally incomplete | no implemented scenario reproduces the complete forward signature (typicality ≤ 0.02; ≤ 0.11 under misspecification), and the real-data bias shows that real recordings lie partly outside the simulated range | R12b, R13 D, R16 |
 | The inferred change reproduces the observed β changes | posterior predictive 90 % coverage of ΔSTN β 0.83 vs 0.50 with the candidate changes ablated | §10.7; R6 |
 | The HFO shift is robust but not explained by the implemented β-state gate | fast/slow ratio ↑ (patient-level p = 0.003) under all notch, HPI and artefact exclusions; the gate parameters are not identifiable, so the data say nothing about the strength of any such gate | §10.8; R2 |
 | β–HFO PAC is not an independent marker | weak, medication-independent, tracks β and HFO power; PAC–clinical correlations are exploratory | §8b; R3, R9 |
-| Oxford: directional consistency only | STN-only joint network ×0.91 (0.79–1.02), uncalibrated, 10 hemispheres | §11; R7 |
+| Oxford: direction only | STN-only joint network ×0.91 (0.79–1.02), uncalibrated and not order-reversed, so not distinguishable from the real-data bias; 10 hemispheres | §11; R7 |
 
 Limitations stated in the manuscript: per-hemisphere attribution is not possible in the patients' region; the
-w_GS / noise split is partly degenerate; only four fixed-constant misspecifications were tested, and no structural
+w_GS / noise / slow-input split is not settled; the bias-free estimate assumes the real-data bias is the same in both
+orders (shown within sessions only); only four fixed-constant misspecifications were tested, and no structural
 alternatives (separate GPe populations, striatal or thalamic loops); κ_H and ν_H are not identifiable; w_GS does
 not track clinical scores and is not an individual biomarker.
 

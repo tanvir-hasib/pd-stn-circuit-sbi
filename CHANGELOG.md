@@ -19,7 +19,16 @@ misspecification tests.
   with 12 pairs per hemisphere.
 * R14: calibration under alternative true effects (noise only, w_GS + noise, w_GG ×0.5, BG delays ×1.25): noise-only
   cohorts never reach the data's shift under the assumed constants; corrected estimates ×0.76–0.82.
-* Interpretation revised accordingly: the v5.1 README's "≈ 14 % decrease" was the shrunk sparse-prior cohort mean;
+* R15: noise-only cohorts under misspecified constants (0/84 reach the forward estimate); within-session pseudo-pairs
+  (two windows of the same rest recording) give a forward w_GS estimate of ×0.85, below every simulated nuisance-only
+  cohort; session order from the BIDS acquisition times (OFF first in 20/20, ON ≈ 1.4 h later).
+* R15c: reverse test: the pseudo-pair decrease is the same in both orders (order-independent ×0.87, order-dependent
+  ×0.98), i.e. a bias of the network on real recordings, not drift; the data's order-independent part matches it.
+* R16: adding real within-session changes to simulated pairs does not reproduce the bias (nuisance-only ×0.94).
+* R16b: the order-dependent component cancels the bias; calibrated on simulated cohorts with empirical nuisance it gives
+  the **primary estimate ×0.81 (90 % CI 0.74–0.89)**; noise-only and slow-input cohorts reach this size in some cases,
+  but the bias-free signature favours a w_GS decrease (relative likelihood 0.85 vs 0.09 and 0.06).
+* Interpretation revised accordingly (supersedes the R13/R14 bias-corrected ×0.76, which contains the real-data bias): the v5.1 README's "≈ 14 % decrease" was the shrunk sparse-prior cohort mean;
   the population effect is reported as the calibrated ×0.76, and a contribution of reduced input noise is not excluded.
 * Tools: `collect_results.py --revision`; `strip_restricted_outputs.py --scrub-paths` and `--check-only`.
 
